@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "data": {
+    "operation": {
+      "id": "e134b490-5a89-48db-81b5-ea24fa40e13d",
+      "target": "files",
+      "action": "install",
+      "phase": "succeeded",
+      "progress": {"percent": 100},
+      "result": {
+        "changed": true,
+        "warnings": [{"code": "STATUS_UNAVAILABLE", "message": "Status refresh unavailable"}],
+        "files": [{"fileName": "dll", "action": "installed", "version": "1.2.3"}],
+        "pid": 1234
+      },
+      "error": null
+    }
+  },
+  "error": null
+}

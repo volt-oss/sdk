@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "volt-sdk"
+dynamic = ["version"]
+description = "Official Python wrapper for the Volt CLI"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Volt" }]
+dependencies = []
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+
+[dependency-groups]
+dev = ["mypy>=1.15", "pytest>=8", "ruff>=0.15"]
+
+[tool.hatch.version]
+path = "src/volt_sdk/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/volt_sdk"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/examples", "/README.md", "/pyproject.toml", "/uv.lock"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["integration: opt-in tests using an installed Volt CLI"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src/volt_sdk", "examples"]

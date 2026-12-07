@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "data": {
+    "version": "1.2.3",
+    "channel": "staging",
+    "paths": {
+      "data": "/volt/profile",
+      "workspace": "/volt/profile/workspace",
+      "scripts": "/volt/profile/scripts",
+      "autoexec": "/volt/profile/autoexec",
+      "robloxVersions": "/volt/versions"
+    },
+    "service": { "state": "stopped", "info": null },
+    "login": { "status": "unknown", "user": null, "checked": false },
+    "clientCount": null
+  },
+  "error": null
+}

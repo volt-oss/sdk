@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "data": {
+    "accounts": [
+      {
+        "id": "saved-account",
+        "userId": "18446744073709551614",
+        "username": "fixture-user",
+        "displayName": "Player ♥",
+        "alias": "Main account",
+        "group": "group-1",
+        "notes": "First line\nSecond line",
+        "cookieStatus": "alive",
+        "lastCheckAtMs": 1700000000000,
+        "lastLaunchAtMs": null,
+        "autoRelaunch": false,
+        "assignedPrivateServerId": null,
+        "activePid": 1234,
+        "connectionStatus": "connected",
+        "resourceUsage": {
+          "pid": 1234,
+          "memoryBytes": 1048576,
+          "memoryPercentOfMachine": null,
+          "cpuPercentOfMachine": 2.5,
+          "sampledAtMs": 1700000000001
+        },
+        "createdAtMs": 1699999999000,
+        "updatedAtMs": 1700000000000
+      }
+    ]
+  },
+  "error": null
+}
