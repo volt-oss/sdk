@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "data": {
+    "settings": { "enableMultiInstance": false, "hwidSeed": 123 },
+    "entries": [
+      {
+        "key": "enableMultiInstance",
+        "value": false,
+        "valueType": "boolean",
+        "default": false,
+        "defaultNote": null,
+        "description": "Allow multiple instances.",
+        "allowedValues": null,
+        "minimum": null,
+        "maximum": null,
+        "relaunchRecommended": true
+      },
+      {
+        "key": "hwidSeed",
+        "value": 123,
+        "valueType": "integer",
+        "default": null,
+        "defaultNote": "A new random unsigned 32-bit seed",
+        "description": "Seed used for new clients.",
+        "allowedValues": null,
+        "minimum": 0,
+        "maximum": 4294967295,
+        "relaunchRecommended": true
+      }
+    ]
+  },
+  "error": null
+}

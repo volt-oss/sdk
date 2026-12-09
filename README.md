@@ -11,13 +11,12 @@ it includes the CLI.
 | Language | Package | Documentation |
 | --- | --- | --- |
 | Python 3.11+ | `volt-sdk` | [Python SDK](python/README.md) |
+| Rust 1.85+ | `volt-sdk` | [Rust SDK](rust/README.md) |
 
-The Python SDK provides synchronous and async clients. Install it from the
-repository root with:
-
-```console
-python -m pip install ./python
-```
+Python provides synchronous and async clients. Rust provides a Tokio-based async
+client covering the same CLI workflows.
+Each release includes the Python wheel and source archive, plus a Rust `.crate`
+source archive. See the language READMEs for installation and usage.
 
 ## Repository structure
 
@@ -29,11 +28,19 @@ python/
   src/volt_sdk/
   tests/
   examples/
+rust/
+  README.md
+  Cargo.toml
+  Cargo.lock
+  src/
+  tests/
+  examples/
 ```
 
 Each language owns its package, source, tests, examples, and development tooling
 in a separate top-level directory. Additional language SDKs will live alongside
-`python/` as they are implemented. The repository root holds shared metadata and
-the SDK overview.
+the existing packages as they are implemented. The repository root holds shared
+metadata and the SDK overview.
 
-For Python usage and development commands, see the [Python README](python/README.md).
+Python and Rust share the repository's release version. Each library has its own
+development tooling and test suite.

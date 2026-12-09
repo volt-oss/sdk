@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "data": {
+    "configuration": {
+      "schemaVersion": 1,
+      "settings": { "defaultPlaceId": "18446744073709551615" },
+      "groups": [],
+      "privateServers": [
+        {
+          "id": "server-1",
+          "name": "Server",
+          "placeId": "18446744073709551615",
+          "linkOrCode": "[redacted]",
+          "linkCode": "[redacted]",
+          "accessCode": "[redacted]",
+          "universeId": "18446744073709551615"
+        }
+      ],
+      "secretsRedacted": true
+    }
+  },
+  "error": null
+}

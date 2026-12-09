@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "data": {
+    "installation": {
+      "roblox": {"installed": true, "path": "/roblox/version-1", "version": "version-1", "kind": "volt"},
+      "volt": {
+        "installed": false,
+        "missingFiles": ["bin"],
+        "fileStatuses": [
+          {"fileName": "dll", "installed": true, "version": "1.2.3"},
+          {"fileName": "bin", "installed": false, "version": null}
+        ]
+      }
+    }
+  },
+  "error": null
+}

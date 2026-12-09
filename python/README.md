@@ -143,11 +143,13 @@ seconds. Before an ID is observed the outcome may be unknown. Cancelling
 `updates.wait()` or reaching its polling timeout leaves the operation running.
 Cleanup can extend the time taken to propagate cancellation or a deadline.
 
-All SDK exceptions inherit from `VoltError`, with `code`, `message`, `data`,
+CLI and runtime failures inherit from `VoltError`, with `code`, `message`, `data`,
 `result`, `exit_code`, and diagnostic `stderr`. Recognized failure state is also
 available as a typed `result`; original public `data` is preserved. Batch actions
 return `BatchResult`, including single-target actions. `PartialFailureError`
 retains successful and failed target results in `results`.
+
+Local argument validation raises `TypeError` or `ValueError` before starting the CLI.
 
 ## Examples
 

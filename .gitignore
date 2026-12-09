@@ -21,3 +21,5 @@ Thumbs.db
 *.log
 /docs/
 /release-assets/
+/.cargo/
+/rust/target/

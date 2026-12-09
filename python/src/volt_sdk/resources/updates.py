@@ -55,6 +55,9 @@ class _UpdateState:
     def _identity(self, operation: Operation | str) -> tuple[str, Operation | None]:
         if isinstance(operation, Operation):
             validate_id(operation.id, "operation.id")
+            helper = operation.status_executable
+            if helper is not None and not helper.is_absolute():
+                raise ValueError("status_executable must be an absolute executable path")
             self._remember(operation)
             return (operation.id, operation)
         validate_id(operation, "operation")
@@ -148,8 +151,6 @@ class Updates(_UpdateState):
             )
         ):
             helper = previous.status_executable
-            if helper is not None and (not helper.is_absolute()):
-                raise ValueError("status_executable must be an absolute executable path")
         try:
             try:
                 data = self._client._request(
@@ -291,8 +292,6 @@ class AsyncUpdates(_UpdateState):
             )
         ):
             helper = previous.status_executable
-            if helper is not None and (not helper.is_absolute()):
-                raise ValueError("status_executable must be an absolute executable path")
         try:
             try:
                 data = await self._client._request(

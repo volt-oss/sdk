@@ -7,6 +7,20 @@ from test_maintenance import JOB, _app, _helper, _progress, _success
 from volt_sdk import Operation, VoltError, VoltTimeoutError
 
 
+def test_invalid_snapshot_does_not_poison_later_async_operation_lookup(async_cli):
+    invalid = Operation(JOB, "app", "waiting", status_executable=Path("relative-helper"))
+
+    async def scenario():
+        async with async_cli.client() as client:
+            with pytest.raises(ValueError, match="status_executable"):
+                await client.updates.status(invalid)
+            async_cli.reply(async_cli.load("operation"))
+            assert (await client.updates.status(JOB)).success
+
+    async_cli.run_async(scenario())
+    assert len(async_cli.commands) == 1
+
+
 @pytest.mark.parametrize("asynchronous", [False, True])
 def test_progress_accepts_sync_and_async_callbacks_in_order(async_cli, asynchronous):
     async_cli.reply(

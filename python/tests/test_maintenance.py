@@ -607,6 +607,17 @@ def test_relative_helper_path_is_rejected_without_invoking_it(fake_cli):
     assert len(fake_cli.commands) == 1
 
 
+def test_invalid_snapshot_does_not_poison_later_operation_lookup(fake_cli):
+    invalid = Operation(JOB, "app", "waiting", status_executable=Path("relative-helper"))
+    with fake_cli.client() as volt:
+        with pytest.raises(ValueError, match="status_executable"):
+            volt.updates.status(invalid)
+        fake_cli.reply(fake_cli.load("operation"))
+        assert volt.updates.status(JOB).success
+    assert len(fake_cli.commands) == 1
+    assert fake_cli.record()["arguments"][-4:] == ["update", "status", "--", JOB]
+
+
 @pytest.mark.skipif(os.name != "nt", reason="Native Windows executable replacement")
 def test_native_windows_executable_can_be_replaced_after_owned_process_cleanup(tmp_path):
     from volt_sdk import Volt

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "data": {
+    "clients": [
+      {
+        "id": "client-1",
+        "name": "Roblox",
+        "userId": "18446744073709551615",
+        "username": "fixture-user",
+        "displayName": "Player ♥",
+        "state": "connected"
+      },
+      {
+        "id": "client-2",
+        "name": "Roblox",
+        "userId": null,
+        "username": null,
+        "displayName": null,
+        "state": "disconnected"
+      }
+    ]
+  },
+  "error": null
+}
