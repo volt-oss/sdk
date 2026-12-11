@@ -11,7 +11,7 @@ available language packages.
 Install from PyPI:
 
 ```console
-python -m pip install volt-sdk
+python -m pip install volt-cli-sdk
 ```
 
 For development, install from the `python/` directory of a checkout:

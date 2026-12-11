@@ -10,7 +10,7 @@ it includes the CLI.
 
 | Language | Package | Documentation |
 | --- | --- | --- |
-| Python 3.11+ | `volt-sdk` | [Python SDK](python/README.md) |
+| Python 3.11+ | `volt-cli-sdk` | [Python SDK](python/README.md) |
 | Rust 1.85+ | `volt-sdk` | [Rust SDK](rust/README.md) |
 
 Python provides synchronous and async clients. Rust provides a Tokio-based async

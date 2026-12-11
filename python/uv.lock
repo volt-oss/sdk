@@ -363,7 +363,7 @@ wheels = [
 ]
 
 [[package]]
-name = "volt-sdk"
+name = "volt-cli-sdk"
 source = { editable = "." }
 
 [package.dev-dependencies]

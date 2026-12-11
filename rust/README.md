@@ -17,7 +17,7 @@ Released versions can also be used directly from the GitHub mirror:
 
 ```toml
 [dependencies]
-volt-sdk = { git = "https://github.com/volt-oss/sdk", tag = "v0.2.1" }
+volt-sdk = { git = "https://github.com/volt-oss/sdk", tag = "v0.2.2" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 

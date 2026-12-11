@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "volt-sdk"
+name = "volt-cli-sdk"
 dynamic = ["version"]
 description = "Official Python wrapper for the Volt CLI"
 readme = "README.md"
