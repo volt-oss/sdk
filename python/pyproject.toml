@@ -21,6 +21,12 @@ classifiers = [
     "Typing :: Typed",
 ]
 
+[project.urls]
+Homepage = "https://volt.rs"
+Documentation = "https://github.com/volt-oss/sdk/tree/main/python"
+Source = "https://github.com/volt-oss/sdk"
+Changelog = "https://github.com/volt-oss/sdk/releases"
+
 [dependency-groups]
 dev = ["mypy>=1.15", "pytest>=8", "ruff>=0.15"]
 

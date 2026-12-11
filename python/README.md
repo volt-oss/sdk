@@ -3,12 +3,18 @@
 The official Python wrapper for the Volt CLI, with synchronous and async clients.
 Requires Python 3.11+ and an installed Volt CLI. No runtime Python dependencies.
 
-Run the commands below from this directory. The repository's root README
-provides an overview of the available language packages.
+The [SDK repository](https://github.com/volt-oss/sdk) provides an overview of the
+available language packages.
 
 ## Install
 
-From the `python/` directory of a checkout:
+Install from PyPI:
+
+```console
+python -m pip install volt-sdk
+```
+
+For development, install from the `python/` directory of a checkout:
 
 ```console
 python -m pip install .
@@ -153,16 +159,18 @@ Local argument validation raises `TypeError` or `ValueError` before starting the
 
 ## Examples
 
-- [Authentication](examples/auth.py)
-- [Accounts](examples/accounts.py) and [clients](examples/clients.py)
-- [Launch and run](examples/run_script.py)
-- [Settings](examples/settings.py)
-- [Log streaming](examples/follow_logs.py) and [events](examples/events.py)
-- [Updates](examples/updates.py)
-- Async [status](examples/async_status.py), [logs](examples/async_follow_logs.py),
-  and [updates](examples/async_updates.py)
+- [Authentication](https://github.com/volt-oss/sdk/blob/main/python/examples/auth.py)
+- [Accounts](https://github.com/volt-oss/sdk/blob/main/python/examples/accounts.py) and [clients](https://github.com/volt-oss/sdk/blob/main/python/examples/clients.py)
+- [Launch and run](https://github.com/volt-oss/sdk/blob/main/python/examples/run_script.py)
+- [Settings](https://github.com/volt-oss/sdk/blob/main/python/examples/settings.py)
+- [Log streaming](https://github.com/volt-oss/sdk/blob/main/python/examples/follow_logs.py) and [events](https://github.com/volt-oss/sdk/blob/main/python/examples/events.py)
+- [Updates](https://github.com/volt-oss/sdk/blob/main/python/examples/updates.py)
+- Async [status](https://github.com/volt-oss/sdk/blob/main/python/examples/async_status.py), [logs](https://github.com/volt-oss/sdk/blob/main/python/examples/async_follow_logs.py),
+  and [updates](https://github.com/volt-oss/sdk/blob/main/python/examples/async_updates.py)
 
 ## Development
+
+Run these commands from the `python/` directory:
 
 ```console
 uv sync --locked
