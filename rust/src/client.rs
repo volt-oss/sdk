@@ -223,7 +223,18 @@ impl Volt {
     /// Stop selected instances and their pending account launches.
     /// `Targets::All` selects all saved accounts, including pending launches.
     pub async fn stop(&self, targets: Targets) -> Result<BatchResult> {
+        self.stop_with_wait(targets, false).await
+    }
+    /// Stop selected instances and wait for their processes and client state to clear.
+    /// The configured CLI timeout bounds each target's completion wait.
+    pub async fn stop_and_wait(&self, targets: Targets) -> Result<BatchResult> {
+        self.stop_with_wait(targets, true).await
+    }
+    async fn stop_with_wait(&self, targets: Targets, wait: bool) -> Result<BatchResult> {
         let mut args = command(&["stop"]);
+        if wait {
+            args.push("--wait".into());
+        }
         args.extend(targets.arguments(true)?);
         protocol::decode(self.request(args, None).await?)
     }

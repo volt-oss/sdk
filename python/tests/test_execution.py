@@ -43,6 +43,18 @@ def test_launch_overrides_and_duplicate_ids_use_one_command(fake_cli):
         ("stop", {"accounts": ["saved"]}, ["stop", "--", "saved"]),
         ("stop", {"clients": ["--client", "--client"]}, ["stop", "--client=--client"]),
         ("stop", {"all": True}, ["stop", "--all"]),
+        ("stop", {"all": True, "wait": False}, ["stop", "--all"]),
+        (
+            "stop",
+            {"accounts": ["--saved"], "wait": True},
+            ["stop", "--wait", "--", "--saved"],
+        ),
+        (
+            "stop",
+            {"clients": ["--client", "--client"], "wait": True},
+            ["stop", "--wait", "--client=--client"],
+        ),
+        ("stop", {"all": True, "wait": True}, ["stop", "--wait", "--all"]),
     ],
 )
 def test_account_and_client_action_routing(fake_cli, command, options, arguments):
@@ -139,6 +151,13 @@ def test_empty_account_actions_do_not_default_to_all(fake_cli, method):
     assert fake_cli.commands == []
 
 
+@pytest.mark.parametrize("wait", [1, "yes", None])
+def test_stop_rejects_invalid_wait_before_starting_cli(fake_cli, wait):
+    with fake_cli.client() as volt, pytest.raises(TypeError):
+        volt.stop(all=True, wait=wait)
+    assert fake_cli.commands == []
+
+
 @pytest.mark.parametrize("selection", [{}, {"account": "a", "client": "c"}])
 def test_wait_requires_exactly_one_target(fake_cli, selection):
     with fake_cli.client() as volt, pytest.raises(ValueError):
@@ -194,17 +213,19 @@ def test_all_failed_targets_keep_their_results_on_target_error(fake_cli):
     assert caught.value.result.results[0].account_id == "missing"
 
 
-def test_launch_timeout_preserves_unknown_outcome_and_does_not_retry(fake_cli):
+@pytest.mark.parametrize("command", ["launch", "stop"])
+def test_action_timeout_preserves_results_and_does_not_retry(fake_cli, command):
     data = {
         "results": [
             {
                 "success": False,
                 "accountId": "saved",
-                "outcomeUnknown": True,
                 "error": {"code": "TIMEOUT", "message": "Confirmation timed out"},
             }
         ]
     }
+    if command == "launch":
+        data["results"][0]["outcomeUnknown"] = True
     fake_cli.reply(
         {
             "schemaVersion": 1,
@@ -215,6 +236,9 @@ def test_launch_timeout_preserves_unknown_outcome_and_does_not_retry(fake_cli):
         exit_code=5,
     )
     with fake_cli.client() as volt, pytest.raises(VoltTimeoutError) as caught:
-        volt.launch(accounts=["saved"])
-    assert caught.value.result.results[0].outcome_unknown is True
+        getattr(volt, command)(accounts=["saved"], wait=True)
+    result = caught.value.result.results[0]
+    assert result.account_id == "saved"
+    assert result.error.code == "TIMEOUT"
+    assert result.outcome_unknown is (True if command == "launch" else None)
     assert len(fake_cli.commands) == 1

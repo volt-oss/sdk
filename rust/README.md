@@ -17,7 +17,7 @@ Released versions can also be used directly from the GitHub mirror:
 
 ```toml
 [dependencies]
-volt-sdk = { git = "https://github.com/volt-oss/sdk", tag = "v0.2.2" }
+volt-sdk = { git = "https://github.com/volt-oss/sdk", tag = "v0.2.3" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -56,7 +56,7 @@ to wait for that cleanup to finish.
 
 | Resource | Methods |
 | --- | --- |
-| `Volt` | `status`, `login`, `logout`, `whoami`, `launch`, `relaunch`, `wait`, `run`, `run_file`, `stop`, `events` |
+| `Volt` | `status`, `login`, `logout`, `whoami`, `launch`, `relaunch`, `wait`, `run`, `run_file`, `stop`, `stop_and_wait`, `events` |
 | `accounts()` | `list`, `get`, `import_data`, `import_file`, `check`, `set`, `remove` |
 | `accounts().config()` | `get`, `set`, `import_data`, `import_file`, `export`, `export_file` |
 | `clients()` | `list`, `get` |
@@ -76,6 +76,13 @@ follow the CLI's saved-account behavior. Batch actions always return `BatchResul
 resolution to the CLI. Delivery confirms submission, not script completion.
 Launch with `LaunchOptions { wait: true, ..Default::default() }` to wait for a
 connection. A timeout does not undo an accepted launch.
+
+Use `volt.stop_and_wait(Targets::Accounts(vec!["account-id".into()])).await?`
+before cleanup or maintenance. This requires a CLI/service version that supports
+`stop --wait`. It waits for the selected processes to exit and their Volt
+connections to clear, with the CLI `timeout` bounding each target. `stop()` keeps
+its immediate behavior. A timeout does not undo termination. Other Roblox
+processes can still block maintenance.
 
 `login(Some(Credentials::new(username, password)))` sends the password only
 through stdin. `login(None)` supports no-auth CLI builds. Import methods accept

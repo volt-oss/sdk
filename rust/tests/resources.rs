@@ -69,6 +69,58 @@ async fn launch_relaunch_run_and_stop_match_cli_routing() {
 }
 
 #[tokio::test]
+async fn stop_and_wait_uses_the_native_barrier_for_each_target_selection() {
+    let cli = Cli::new();
+    cli.reply(load("batch"));
+    let volt = cli.client();
+    for targets in [
+        Targets::Accounts(vec!["--id".into(), "--id".into()]),
+        Targets::Clients(vec!["--id".into(), "--id".into()]),
+        Targets::All,
+    ] {
+        assert!(volt.stop_and_wait(targets).await.unwrap().success());
+    }
+    assert_eq!(cli.command(0), ["stop", "--wait", "--", "--id"]);
+    assert_eq!(cli.command(1), ["stop", "--wait", "--client=--id"]);
+    assert_eq!(cli.command(2), ["stop", "--wait", "--all"]);
+    let error = volt
+        .stop_and_wait(Targets::Accounts(vec![]))
+        .await
+        .unwrap_err();
+    assert_eq!(error.kind, ErrorKind::InvalidArgument);
+    assert_eq!(cli.count(), 3);
+}
+
+#[tokio::test]
+async fn stop_wait_timeout_preserves_target_results_without_retrying() {
+    let cli = Cli::new();
+    cli.raw(
+        &serde_json::to_vec(&failure(
+            "TIMEOUT",
+            json!({"results":[{"success":false,"clientId":"c",
+                "error":{"code":"TIMEOUT","message":"Stop was not confirmed"}}]}),
+        ))
+        .unwrap(),
+        5,
+        b"",
+        0,
+        &[],
+    );
+    let error = cli
+        .client()
+        .stop_and_wait(Targets::Clients(vec!["c".into()]))
+        .await
+        .unwrap_err();
+    assert_eq!(error.kind, ErrorKind::Timeout);
+    assert!(
+        matches!(error.result.as_deref(), Some(ErrorResult::Batch(batch))
+        if batch.results[0].client_id.as_deref() == Some("c")
+        && !batch.results[0].success)
+    );
+    assert_eq!(cli.count(), 1);
+}
+
+#[tokio::test]
 async fn wait_does_not_launch_and_requires_an_exact_target() {
     let cli = Cli::new();
     cli.reply(success(

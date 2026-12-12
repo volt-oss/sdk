@@ -87,6 +87,12 @@ the CLI. Delivery confirms submission, not script completion or return values.
 Launch with `wait=True` waits for connection. A timeout does not undo an
 accepted launch.
 
+Use `volt.stop(accounts=["account-id"], wait=True)` before cleanup or maintenance.
+This requires a CLI/service version that supports `stop --wait`. It waits for the
+selected processes to exit and their Volt connections to clear, with the CLI
+`timeout` bounding each target. `AsyncVolt` supports the same option. A timeout
+does not undo termination. Other Roblox processes can still block maintenance.
+
 | Resource | Methods |
 | --- | --- |
 | Client | `status`, `login`, `logout`, `whoami`, `launch`, `relaunch`, `wait`, `run`, `run_file`, `stop`, `events` |

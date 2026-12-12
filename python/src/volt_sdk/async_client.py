@@ -202,13 +202,15 @@ class AsyncVolt:
         accounts: Sequence[str] | None = None,
         clients: Sequence[str] | None = None,
         all: bool = False,
+        wait: bool = False,
     ) -> BatchResult:
         """Stop selected instances and cancel their pending account launches.
 
         all=True selects all saved accounts, including pending launches.
+        wait=True waits for process exit and client-state cleanup within the CLI timeout.
         """
         targets = target_selection(accounts, clients, all, positional_accounts=True)
-        return parse_batch(await self._request("stop", *targets))
+        return parse_batch(await self._request("stop", *flag("wait", wait), *targets))
 
     def events(self) -> AsyncStream:
         """Return a lazy public-event subscription for async with and async for."""
