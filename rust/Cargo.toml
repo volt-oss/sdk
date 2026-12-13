@@ -1,6 +1,6 @@
 [package]
 name = "volt-cli-sdk"
-version = "0.2.4"
+version = "0.2.5"
 edition = "2024"
 rust-version = "1.85"
 description = "Official Rust wrapper for the Volt CLI"

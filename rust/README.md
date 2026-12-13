@@ -20,7 +20,7 @@ Released versions can also be used directly from the GitHub mirror:
 
 ```toml
 [dependencies]
-volt-cli-sdk = { git = "https://github.com/volt-oss/sdk", tag = "v0.2.4" }
+volt-cli-sdk = { git = "https://github.com/volt-oss/sdk", tag = "v0.2.5" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
