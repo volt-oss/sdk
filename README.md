@@ -11,12 +11,13 @@ it includes the CLI.
 | Language | Package | Documentation |
 | --- | --- | --- |
 | Python 3.11+ | `volt-cli-sdk` | [Python SDK](python/README.md) |
-| Rust 1.85+ | `volt-sdk` | [Rust SDK](rust/README.md) |
+| Rust 1.85+ | `volt-cli-sdk` | [Rust SDK](rust/README.md) |
 
 Python provides synchronous and async clients. Rust provides a Tokio-based async
 client covering the same CLI workflows.
 Each release includes the Python wheel and source archive, plus a Rust `.crate`
-source archive. See the language READMEs for installation and usage.
+source archive. Published releases are available on PyPI and crates.io.
+See the language READMEs for installation and usage.
 
 ## Repository structure
 
@@ -44,3 +45,5 @@ metadata and the SDK overview.
 
 Python and Rust share the repository's release version. Each library has its own
 development tooling and test suite.
+
+Licensed under the [MIT license](LICENSE).

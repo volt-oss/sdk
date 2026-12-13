@@ -6,22 +6,25 @@ authentication, accounts, settings, and service.
 
 ## Install
 
-From your application's directory, add a local SDK checkout:
+From your application's directory:
 
 ```console
-cargo add volt-sdk --path ../sdk/rust
+cargo add volt-cli-sdk
 cargo add tokio --features macros,rt-multi-thread
 ```
 
+The package is named `volt-cli-sdk`; its Rust imports use `volt_sdk`.
+
+For a local checkout, use `cargo add volt-cli-sdk --path ../sdk/rust`.
 Released versions can also be used directly from the GitHub mirror:
 
 ```toml
 [dependencies]
-volt-sdk = { git = "https://github.com/volt-oss/sdk", tag = "v0.2.3" }
+volt-cli-sdk = { git = "https://github.com/volt-oss/sdk", tag = "v0.2.4" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
-GitHub releases include a `.crate` source archive. Registry publishing is separate.
+GitHub releases also include a `.crate` source archive.
 
 ## Quickstart
 

@@ -57,6 +57,10 @@ impl Cli {
             if cfg!(windows) { ".exe" } else { "" }
         );
         let executable = dir.path().join(name);
+        // Parallel Unix forks must not inherit writable handles to a new executable.
+        #[cfg(unix)]
+        fs::hard_link(binary().join(source), &executable).unwrap();
+        #[cfg(not(unix))]
         fs::copy(binary().join(source), &executable).unwrap();
         let cli = Self { dir, executable };
         cli.reply(load("status"));

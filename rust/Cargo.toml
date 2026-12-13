@@ -1,14 +1,18 @@
 [package]
-name = "volt-sdk"
-version = "0.2.3"
+name = "volt-cli-sdk"
+version = "0.2.4"
 edition = "2024"
 rust-version = "1.85"
 description = "Official Rust wrapper for the Volt CLI"
 authors = ["Volt"]
+license = "MIT"
 repository = "https://github.com/volt-oss/sdk"
 homepage = "https://volt.rs"
 readme = "README.md"
-include = ["src/**", "tests/**", "examples/**", "Cargo.toml", "Cargo.lock", "README.md"]
+include = ["src/**", "tests/**", "examples/**", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE"]
+
+[lib]
+name = "volt_sdk"
 
 [dependencies]
 futures-core = "0.3"

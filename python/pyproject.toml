@@ -9,6 +9,8 @@ description = "Official Python wrapper for the Volt CLI"
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "Volt" }]
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = []
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -37,7 +39,7 @@ path = "src/volt_sdk/__init__.py"
 packages = ["src/volt_sdk"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/examples", "/README.md", "/pyproject.toml", "/uv.lock"]
+include = ["/src", "/tests", "/examples", "/README.md", "/LICENSE", "/pyproject.toml", "/uv.lock"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
